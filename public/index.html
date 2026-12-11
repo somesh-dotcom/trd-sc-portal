@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRACTION DISTRIBUTION — SECUNDERABAD DIVISION</title>
+  <link rel="stylesheet" href="/styles.css?v=20261211c" />
+</head>
+<body>
+  <div id="loginRoot" class="hidden"></div>
+
+  <div class="layout hidden" id="portalLayout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand" id="brandHome" role="button" tabindex="0">
+        <img src="/scr-logo.png" alt="South Central Railway Logo" class="brand-logo" />
+        <div>
+          <div class="brand-name">SOUTH CENTRAL RAILWAY</div>
+          <div class="brand-div">TRD · Secunderabad</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="mainNav" aria-label="Main navigation"></nav>
+
+      <div class="sidebar-traction-card">
+        <img src="/sidebar-loco.png" alt="25 kV AC Electric Locomotive" class="sidebar-traction-img" />
+        <div class="sidebar-traction-caption">25 kV AC &bull; OHE &bull; PSI &bull; Traction</div>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle sidebar">&#9776;</button>
+          <img src="/scr-logo.png" alt="South Central Railway Logo" class="topbar-logo" />
+          <div>
+            <h1 class="topbar-title" id="topbarTitle">TRACTION DISTRIBUTION</h1>
+            <div class="topbar-sub" id="topbarSub">SECUNDERABAD DIVISION</div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="user-chip">
+            <div class="user-text">
+              <div class="user-name" id="headerUserName">TRDADMIN</div>
+              <div class="user-status" id="headerUserRole">Admin</div>
+            </div>
+            <div class="user-avatar" id="headerUserAvatar" aria-label="User">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+          </div>
+          <button class="btn btn-sm" id="logoutBtn">Logout</button>
+        </div>
+      </header>
+
+      <main class="content" id="appRoot">
+        <div class="loading-box">Loading Traction Distribution — Secunderabad Division...</div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-header">
+        <h2 id="modalTitle">Edit Record</h2>
+        <button class="icon-close" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="modalForm" class="modal-body"></form>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/config.js?v=20261211d"></script>
+  <script src="/js/state.js?v=20261211d"></script>
+  <script src="/js/diagnostics.js?v=20261211d"></script>
+  <script src="/js/views/loginView.js?v=20261211d"></script>
+  <script src="/js/views/dashboardView.js?v=20261211d"></script>
+  <script src="/js/views/reportsView.js?v=20261211d"></script>
+  <script src="/js/views/tablesView.js?v=20261211d"></script>
+  <script src="/js/modals.js?v=20261211d"></script>
+  <script src="/js/main.js?v=20261211d"></script>
+</body>
+</html>

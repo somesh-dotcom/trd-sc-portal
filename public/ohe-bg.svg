@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" fill="none" aria-hidden="true">
+  <!-- Clean Straight Track & Power Lines -->
+  <g stroke="#cbd5e1" stroke-width="1.5" opacity="0.55">
+    <line x1="0" y1="365" x2="900" y2="365"/>
+    <line x1="0" y1="373" x2="900" y2="373"/>
+  </g>
+  <line x1="0" y1="112" x2="900" y2="112" stroke="#93c5fd" stroke-width="2"/>
+  <line x1="0" y1="146" x2="900" y2="146" stroke="#60a5fa" stroke-width="2"/>
+
+  <!-- Left Mast -->
+  <g stroke="#94a3b8" stroke-width="3" opacity="0.55">
+    <rect x="70" y="76" width="12" height="289" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="82" y1="112" x2="152" y2="112"/>
+    <line x1="82" y1="146" x2="146" y2="146"/>
+    <line x1="82" y1="172" x2="146" y2="112" stroke-width="2"/>
+  </g>
+
+  <!-- Substation Tower (Right) -->
+  <g transform="translate(655, 92)" opacity="0.5">
+    <path d="M115 0 L85 273 M115 0 L145 273 M82 64 L148 64 M74 132 L156 132 M92 192 L138 192" stroke="#94a3b8" stroke-width="2.5"/>
+    <rect x="12" y="190" width="66" height="82" rx="5" fill="#dbeafe" stroke="#60a5fa" stroke-width="2"/>
+    <path d="M47 210 L35 232 L45 232 L40 254 L56 229 L45 229 Z" fill="#f59e0b"/>
+  </g>
+</svg>

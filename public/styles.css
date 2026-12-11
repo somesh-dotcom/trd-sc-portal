@@ -1,0 +1,2373 @@
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --border: #dbe2ea;
+  --border-strong: #b8c4d4;
+  --text: #1e293b;
+  --muted: #64748b;
+  --crimson: #b91c1c;
+  --crimson-dark: #991b1b;
+  --rail-blue: #1e40af;
+  --rail-blue-mid: #2563eb;
+  --rail-blue-soft: #eff6ff;
+  --rail-amber: #d97706;
+  --rail-green: #15803d;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --radius: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 1px;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Simple Light Railway Sidebar */
+.sidebar {
+  width: 234px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #e0ebff 0%, #eff6ff 60%, #f8fafc 100%);
+  color: var(--text);
+  border-right: 1px solid #cbd5e1;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar.collapsed {
+  display: none;
+}
+
+.sidebar-brand {
+  background: #ffffff;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.brand-logo {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--crimson);
+  line-height: 1.2;
+}
+
+.brand-div {
+  font-size: 11px;
+  color: var(--rail-blue);
+  font-weight: 700;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.side-link {
+  width: 100%;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #1e293b;
+  padding: 9px 11px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.side-link:hover {
+  background: #ffffff;
+  border-color: #bfdbfe;
+  color: var(--rail-blue);
+}
+
+.side-link.active {
+  background: var(--rail-blue);
+  border-color: var(--rail-blue);
+  color: #ffffff;
+}
+
+.side-icon {
+  font-size: 13.5px;
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.sidebar-traction-card {
+  margin-top: auto;
+  background: #ffffff;
+  border: 1px solid #bfdbfe;
+  border-radius: var(--radius);
+  padding: 7px;
+  box-shadow: var(--shadow);
+}
+
+.sidebar-traction-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 5px;
+}
+
+.sidebar-traction-caption {
+  margin-top: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--rail-blue);
+  text-align: center;
+}
+
+/* Main Content Shell */
+.main-shell {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--bg);
+}
+
+.main-shell::before {
+  content: "";
+  position: fixed;
+  right: 16px;
+  bottom: 12px;
+  width: min(700px, 60vw);
+  height: 320px;
+  background: url('/ohe-bg.svg') no-repeat right bottom / contain;
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.topbar {
+  background: #ffffff;
+  border-bottom: 1px solid #cbd5e1;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  padding: 9px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 25;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menu-toggle {
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: var(--text);
+  border-radius: 6px;
+  padding: 5px 9px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.menu-toggle:hover {
+  background: #eff6ff;
+  border-color: #93c5fd;
+  color: var(--rail-blue);
+}
+
+.topbar-logo {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.topbar-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--crimson);
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+
+.topbar-sub {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--rail-blue);
+  letter-spacing: 0.04em;
+  margin-top: 1px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.user-text {
+  text-align: right;
+  line-height: 1.2;
+}
+
+.user-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.user-status {
+  font-size: 11px;
+  color: var(--rail-blue);
+  font-weight: 600;
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: var(--rail-blue);
+  font-size: 11px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.content {
+  padding: 18px 22px 28px;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.loading-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Dashboard Welcome Row & Filters */
+.welcome-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.welcome-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.welcome-sub {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.select,
+.input {
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  background: #ffffff;
+  color: var(--text);
+}
+
+.select:hover,
+.input:hover {
+  border-color: #60a5fa;
+}
+
+/* 5 Simple Soft-Colored KPI Cards */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.kpi-card {
+  border-radius: var(--radius);
+  padding: 14px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.09);
+}
+
+.kpi-blue { background: #e8f1ff; }
+.kpi-green { background: #e7f8ef; }
+.kpi-amber { background: #fef6e0; }
+.kpi-red { background: #fdecec; }
+.kpi-purple { background: #eeecfe; }
+
+.kpi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kpi-icon-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kpi-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 13px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.c-blue { background: #2563eb; }
+.c-green { background: #16a34a; }
+.c-amber { background: #d97706; }
+.c-red { background: #b91c1c; }
+.c-purple { background: #4f46e5; }
+
+.kpi-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.kpi-value {
+  font-size: 22px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.15;
+}
+
+.kpi-sub {
+  font-size: 11px;
+  color: #475569;
+}
+
+.kpi-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+}
+
+.kpi-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* Two-Column Overview Row */
+.overview-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 14px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px 16px;
+  box-shadow: var(--shadow);
+}
+
+.card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--rail-blue);
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--crimson);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+}
+
+/* Category & Sub-Category Panel */
+.category-panel {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.category-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.category-heading {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--crimson);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.category-desc {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.subcat-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.subcat-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--rail-blue);
+  text-transform: uppercase;
+  min-width: 92px;
+}
+
+.subcat-btn {
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.12s ease;
+}
+
+.subcat-btn:hover {
+  border-color: var(--rail-blue);
+  color: var(--rail-blue);
+  background: #eff6ff;
+}
+
+.subcat-btn.active {
+  background: var(--rail-blue);
+  border-color: var(--rail-blue);
+  color: #ffffff;
+}
+
+.badge-count {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.subcat-btn.active .badge-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.seg-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--rail-blue-soft);
+  color: var(--rail-blue);
+  border: 1px solid #bfdbfe;
+}
+
+/* Toolbars, Buttons, Tables */
+.view-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.view-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--crimson);
+}
+
+.view-subtitle {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.toolbar-left,
+.toolbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn {
+  border: 1px solid var(--border-strong);
+  background: #ffffff;
+  color: var(--text);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.btn:hover {
+  background: #eff6ff;
+  border-color: #60a5fa;
+}
+
+.btn-primary {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--crimson-dark);
+  border-color: var(--crimson-dark);
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 11.5px;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  background: #ffffff;
+}
+
+th,
+td {
+  border-bottom: 1px solid #eef2f7;
+  border-right: 1px solid #eef2f7;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  background: #e8f0fe;
+  font-weight: 700;
+  color: #1e3a8a;
+  white-space: nowrap;
+}
+
+tbody tr:nth-child(even) td {
+  background: #f8fbff;
+}
+
+tbody tr:hover td {
+  background: #eff6ff;
+}
+
+.actions-cell {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.actions-col {
+  width: 1%;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.icon-btn {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  background: #ffffff;
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.icon-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-btn-view:hover {
+  border-color: var(--rail-blue);
+  color: var(--rail-blue);
+  background: #eff6ff;
+}
+
+.icon-btn-edit:hover {
+  border-color: var(--rail-blue);
+  color: var(--rail-blue);
+  background: #eef2ff;
+}
+
+.icon-btn-del {
+  color: #b91c1c;
+  border-color: #fca5a5;
+  background: #fef2f2;
+}
+
+.icon-btn-del:hover {
+  background: #fee2e2;
+  border-color: #ef4444;
+}
+
+.glance-dash-table-wrap {
+  max-height: 360px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.glance-dash-table td {
+  padding: 6px 10px;
+  font-size: 12.5px;
+}
+
+.glance-val-cell {
+  font-weight: 800;
+  color: var(--crimson);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.detail-item {
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.detail-item.full {
+  grid-column: 1 / -1;
+}
+
+.detail-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.detail-val {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #0f172a;
+  word-break: break-word;
+}
+
+.subdiv-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 11.5px;
+}
+
+.subdiv-kzj { background: #fef08a; color: #713f12; }
+.subdiv-bpa { background: #bbf7d0; color: #14532d; }
+.subdiv-sc { background: #fde68a; color: #78350f; }
+.subdiv-tdu { background: #bae6fd; color: #0c4a6e; }
+.subdiv-div { background: #fee2e2; color: #7f1d1d; }
+
+.status-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.status-pending { background: #fffbeb; color: #92400e; border: 1px solid #fcd34d; }
+.status-progress { background: #eff6ff; color: #1e40af; border: 1px solid #93c5fd; }
+.status-completed { background: #f0fdf4; color: #166534; border: 1px solid #86efac; }
+
+.dot-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dot-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-green { color: #15803d; }
+.dot-green::before { background: #16a34a; }
+.dot-amber { color: #b45309; }
+.dot-amber::before { background: #f59e0b; }
+
+.empty-state {
+  text-align: center;
+  padding: 24px 14px;
+  color: var(--muted);
+}
+
+/* Modal & Toast */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 60;
+}
+
+.modal-card {
+  background: var(--surface);
+  border-radius: 8px;
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-card.modal-wide {
+  max-width: 920px;
+}
+
+.modal-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--crimson);
+}
+
+.icon-close {
+  background: none;
+  border: none;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.modal-body {
+  padding: 16px 18px;
+  overflow-y: auto;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.form-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-field.full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  padding: 7px 9px;
+  font-size: 13px;
+}
+
+.modal-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--rail-blue);
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  z-index: 80;
+}
+
+.toast.hidden,
+.hidden {
+  display: none !important;
+}
+
+/* Simple, Clean Split Login Screen */
+.login-split {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg);
+}
+
+.login-left {
+  background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 60%, #f8fafc 100%);
+  color: var(--text);
+  border-right: 1px solid #cbd5e1;
+  padding: 20px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-left-head {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  box-shadow: var(--shadow);
+}
+
+.login-left-logo {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+}
+
+.login-left-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.login-left-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--crimson);
+  line-height: 1.15;
+}
+
+.login-left-sub {
+  font-size: 12px;
+  color: var(--rail-blue);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.login-electric-banner {
+  background: #ffffff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow);
+}
+
+.login-electric-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 5px;
+}
+
+.login-electric-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.login-electric-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #dbeafe;
+  color: var(--rail-blue);
+}
+
+.login-electric-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.login-electric-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.electric-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #f1f5f9;
+  border: 1px solid #dbe2ea;
+  color: #334155;
+}
+
+.login-glance-card {
+  background: #ffffff;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 13px 14px;
+  box-shadow: var(--shadow);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.login-glance-title {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--crimson);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.readonly-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #eff6ff;
+  color: var(--rail-blue);
+  border: 1px solid #bfdbfe;
+}
+
+.login-glance-scroll {
+  overflow-y: auto;
+  max-height: calc(100vh - 335px);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.login-right {
+  padding: 26px 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f8fafc;
+}
+
+.login-panel {
+  width: 100%;
+  max-width: 550px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px 26px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+.login-panel-title {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.login-panel-sub {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.admin-select-btn {
+  width: 100%;
+  border: 1px solid #93c5fd;
+  background: #eff6ff;
+  color: #0f172a;
+  border-radius: 8px;
+  padding: 13px 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  margin-bottom: 18px;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.admin-select-btn:hover {
+  background: #dbeafe;
+  border-color: var(--rail-blue);
+}
+
+.admin-btn-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--rail-blue);
+}
+
+.admin-btn-sub {
+  font-size: 12px;
+  color: #334155;
+  margin-top: 2px;
+}
+
+.dept-section-label {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--crimson);
+  margin-bottom: 10px;
+}
+
+.dept-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dept-select-btn {
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: #1e293b;
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.12s ease;
+}
+
+.dept-select-btn:hover {
+  border-color: var(--rail-blue);
+  color: var(--rail-blue);
+  background: #eff6ff;
+}
+
+.dept-select-btn span.arrow {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.login-role-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  margin-bottom: 16px;
+}
+
+.login-role-name {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #1e3a8a;
+}
+
+.login-role-meta {
+  font-size: 11.5px;
+  color: var(--rail-blue);
+}
+
+.login-error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.login-hint {
+  margin-top: 12px;
+  padding: 8px 10px;
+  background: #f8fafc;
+  border: 1px dashed var(--border-strong);
+  border-radius: 6px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.user-pick-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.user-pick-btn {
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: #1e293b;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.user-pick-btn:hover {
+  border-color: var(--rail-blue);
+  color: var(--rail-blue);
+  background: #eff6ff;
+}
+
+.mine-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: #dcfce7;
+  color: #166534;
+  margin-left: 4px;
+}
+
+/* Reports Analysis & 3-Format Download Buttons */
+.export-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn-export-pdf {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: #ffffff;
+}
+
+.btn-export-pdf:hover {
+  background: #991b1b;
+  border-color: #991b1b;
+}
+
+.btn-export-xlsx {
+  background: #15803d;
+  border-color: #15803d;
+  color: #ffffff;
+}
+
+.btn-export-xlsx:hover {
+  background: #166534;
+  border-color: #166534;
+}
+
+.btn-export-csv {
+  background: #1e40af;
+  border-color: #1e40af;
+  color: #ffffff;
+}
+
+.btn-export-csv:hover {
+  background: #1e3a8a;
+  border-color: #1e3a8a;
+}
+
+.analysis-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.analysis-bar-row {
+  display: grid;
+  grid-template-columns: 95px 1fr 72px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.analysis-bar-label {
+  font-weight: 700;
+  color: #334155;
+}
+
+.analysis-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+
+.analysis-bar-track > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #1e40af;
+}
+
+.analysis-bar-val {
+  text-align: right;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+@media (max-width: 1120px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .login-split {
+    grid-template-columns: 1fr;
+  }
+  .login-electric-banner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    z-index: 40;
+  }
+  .kpi-grid,
+  .form-grid,
+  .form-grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   Pop UI Visual Polish (Preserves all data & layout structure)
+   ========================================================================== */
+body {
+  background: linear-gradient(135deg, #eef4ff 0%, #f8fafc 45%, #e8f0fe 100%);
+}
+
+.login-shell,
+.login-page {
+  background: linear-gradient(135deg, #eef4ff 0%, #f8fafc 50%, #e4edfb 100%);
+}
+
+.login-left-header,
+.login-hero-card,
+.login-glance-card,
+.login-card,
+.card,
+.kpi-card,
+.topbar {
+  border-radius: 16px;
+  border: 1px solid rgba(15, 41, 66, 0.08);
+  box-shadow: 0 10px 28px -8px rgba(15, 41, 66, 0.12), 0 2px 6px rgba(15, 41, 66, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-hero-card {
+  background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+}
+
+.login-hero-card h1,
+.login-hero-card h2,
+.login-hero-card h3,
+.login-hero-card p,
+.login-hero-card div {
+  color: #ffffff !important;
+}
+
+.login-hero-card .badge,
+.login-hero-card .pill,
+.login-hero-card span {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.login-admin-btn {
+  background: linear-gradient(135deg, #1d4ed8 0%, #7c3aed 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 22px -4px rgba(124, 58, 237, 0.45);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.login-admin-btn * {
+  color: #ffffff !important;
+}
+
+.login-admin-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -4px rgba(124, 58, 237, 0.55);
+}
+
+.login-dept-btn {
+  border-radius: 12px !important;
+  border: 1.5px solid rgba(15, 41, 66, 0.14) !important;
+  background: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(15, 41, 66, 0.05);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.login-dept-btn:nth-child(1) { border-color: #3b82f6 !important; }
+.login-dept-btn:nth-child(2) { border-color: #14b8a6 !important; }
+.login-dept-btn:nth-child(3) { border-color: #f59e0b !important; }
+.login-dept-btn:nth-child(4) { border-color: #8b5cf6 !important; }
+.login-dept-btn:nth-child(5) { border-color: #10b981 !important; }
+.login-dept-btn:nth-child(6) { border-color: #f97316 !important; }
+.login-dept-btn:nth-child(7) { border-color: #ef4444 !important; }
+.login-dept-btn:nth-child(8) { border-color: #6366f1 !important; }
+.login-dept-btn:nth-child(9) { border-color: #e11d48 !important; }
+.login-dept-btn:nth-child(10) { border-color: #06b6d4 !important; }
+
+.login-dept-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -4px rgba(29, 78, 216, 0.2);
+}
+
+.login-left-logo,
+.brand-logo,
+.topbar-logo {
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(15, 41, 66, 0.15);
+}
+
+
+/* Exact class overrides for Pop UI */
+.login-electric-banner {
+  background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 16px !important;
+  box-shadow: 0 10px 28px -8px rgba(29, 78, 216, 0.35) !important;
+}
+
+.login-electric-banner h1,
+.login-electric-banner h2,
+.login-electric-banner h3,
+.login-electric-banner p,
+.login-electric-banner div {
+  color: #ffffff !important;
+}
+
+.login-electric-banner span {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.admin-select-btn {
+  background: linear-gradient(135deg, #1d4ed8 0%, #7c3aed 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 12px !important;
+  box-shadow: 0 8px 22px -4px rgba(124, 58, 237, 0.45) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.admin-select-btn * {
+  color: #ffffff !important;
+}
+
+.admin-select-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -4px rgba(124, 58, 237, 0.55) !important;
+}
+
+.dept-select-btn {
+  border-radius: 12px !important;
+  border: 1.5px solid rgba(15, 41, 66, 0.14) !important;
+  background: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(15, 41, 66, 0.05) !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.dept-select-btn:nth-child(1) { border-color: #3b82f6 !important; }
+.dept-select-btn:nth-child(2) { border-color: #14b8a6 !important; }
+.dept-select-btn:nth-child(3) { border-color: #f59e0b !important; }
+.dept-select-btn:nth-child(4) { border-color: #8b5cf6 !important; }
+.dept-select-btn:nth-child(5) { border-color: #10b981 !important; }
+.dept-select-btn:nth-child(6) { border-color: #f97316 !important; }
+.dept-select-btn:nth-child(7) { border-color: #ef4444 !important; }
+.dept-select-btn:nth-child(8) { border-color: #6366f1 !important; }
+.dept-select-btn:nth-child(9) { border-color: #e11d48 !important; }
+.dept-select-btn:nth-child(10) { border-color: #06b6d4 !important; }
+
+.dept-select-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -4px rgba(29, 78, 216, 0.2) !important;
+}
+
+
+/* ==========================================================================
+   TOTAL REDESIGN: Full-Width Modern Portal (All Pages)
+   Preserves 100% of data, IDs, and JS behavior
+   ========================================================================== */
+
+/* 1. Global Canvas & Typography */
+body {
+  background: linear-gradient(135deg, #eef4ff 0%, #f8fafc 50%, #e4edfb 100%) !important;
+  color: #0f172a !important;
+}
+
+/* 2. Full-Width Landing / Login Portal */
+.login-shell,
+.login-page {
+  background: transparent !important;
+  padding: 24px 20px 48px !important;
+}
+
+.login-grid {
+  display: flex !important;
+  flex-direction: column !important;
+  max-width: 1180px !important;
+  margin: 0 auto !important;
+  gap: 24px !important;
+}
+
+.login-left,
+.login-right {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.login-left {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 20px !important;
+}
+
+/* Top Brand Header */
+.login-left-header {
+  background: #ffffff !important;
+  border-radius: 16px !important;
+  padding: 18px 24px !important;
+  border: 1px solid rgba(15, 41, 66, 0.08) !important;
+  box-shadow: 0 8px 24px -6px rgba(15, 41, 66, 0.1) !important;
+}
+
+/* Full-Width Hero Banner */
+.login-electric-banner {
+  background: linear-gradient(135deg, #0f2942 0%, #1d4ed8 55%, #4338ca 100%) !important;
+  border-radius: 20px !important;
+  padding: 28px 32px !important;
+  border: none !important;
+  box-shadow: 0 16px 36px -10px rgba(29, 78, 216, 0.4) !important;
+}
+
+/* Sign-In Card: Full-Width with 5-column Department Grid */
+.login-card {
+  background: #ffffff !important;
+  border-radius: 20px !important;
+  padding: 28px 32px !important;
+  border: 1px solid rgba(15, 41, 66, 0.08) !important;
+  box-shadow: 0 12px 32px -8px rgba(15, 41, 66, 0.12) !important;
+}
+
+.dept-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)) !important;
+  gap: 12px !important;
+}
+
+/* TRD AT A GLANCE: Spacious Full-Width Table Card */
+.login-glance-card {
+  background: #ffffff !important;
+  border-radius: 20px !important;
+  padding: 24px 28px !important;
+  border: 1px solid rgba(15, 41, 66, 0.08) !important;
+  box-shadow: 0 12px 32px -8px rgba(15, 41, 66, 0.1) !important;
+}
+
+/* 3. Authenticated Portal: Sidebar, Topbar, Dashboard & Data Tables */
+.sidebar {
+  background: linear-gradient(180deg, #0f2942 0%, #163a5f 100%) !important;
+  color: #ffffff !important;
+  border-right: none !important;
+  box-shadow: 4px 0 24px rgba(15, 41, 66, 0.12) !important;
+}
+
+.sidebar .brand-name {
+  color: #0f172a !important;
+}
+
+.sidebar .brand-div {
+  color: #475569 !important;
+}
+
+.sidebar .sidebar-traction-caption {
+  color: #1e293b !important;
+}
+
+.sidebar-nav button,
+.sidebar-nav a,
+.nav-item {
+  color: rgba(255, 255, 255, 0.82) !important;
+  border-radius: 10px !important;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease !important;
+}
+
+.sidebar-nav button:hover,
+.sidebar-nav a:hover,
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  transform: translateX(3px);
+}
+
+.sidebar-nav button.active,
+.sidebar-nav a.active,
+.nav-item.active {
+  background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.4) !important;
+}
+
+.topbar {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(15, 41, 66, 0.08) !important;
+  box-shadow: 0 4px 16px -4px rgba(15, 41, 66, 0.06) !important;
+}
+
+/* Dashboard KPI Cards & Content Cards */
+.card,
+.kpi-card,
+.panel,
+.table-card {
+  background: #ffffff !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(15, 41, 66, 0.08) !important;
+  box-shadow: 0 8px 24px -6px rgba(15, 41, 66, 0.08) !important;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -6px rgba(29, 78, 216, 0.16) !important;
+}
+
+/* Modern Data Tables */
+table thead th {
+  background: #f1f5f9 !important;
+  color: #0f2942 !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  border-bottom: 2px solid #cbd5e1 !important;
+}
+
+table tbody tr {
+  transition: background 0.15s ease;
+}
+
+table tbody tr:hover {
+  background: #f8fafc !important;
+}
+
+/* Primary & Action Buttons */
+.btn-primary {
+  background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 10px !important;
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.3) !important;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.4) !important;
+}
+
+/* TRD AT A GLANCE alternating row tint & View Only pill */
+.login-glance-card table tbody tr:nth-child(even) {
+  background: #f8faff !important;
+}
+
+.login-glance-card .glance-view-pill,
+.login-glance-card .badge {
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 999px !important;
+  padding: 4px 12px !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+}
+
+/* Header card matching target mockup */
+.login-left-head {
+  background: #ffffff !important;
+  border-radius: 16px !important;
+  padding: 18px 24px !important;
+  border: 1px solid rgba(15, 41, 66, 0.08) !important;
+  box-shadow: 0 8px 24px -6px rgba(15, 41, 66, 0.1) !important;
+}
+
+.login-left-title {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em !important;
+}
+
+.login-left-sub {
+  color: #475569 !important;
+  font-weight: 600 !important;
+  font-size: 0.85rem !important;
+  margin-top: 2px !important;
+}
+
+/* Sleek rounded framing for the new electric locomotive banner image */
+.login-electric-img,
+.sidebar-traction-img {
+  border-radius: 14px !important;
+  object-fit: cover !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Updated attractive background for 25 kV AC Electrification banner */
+.login-electric-banner {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0284c7 100%) !important;
+  border: 1px solid rgba(245, 158, 11, 0.35) !important;
+  box-shadow: 0 16px 36px -10px rgba(2, 132, 199, 0.4) !important;
+}
+
+
+
+/* Cohesive Railway Navy + Electric Blue + Gold Theme Polish */
+.sidebar-nav button.active,
+.sidebar-nav a.active,
+.nav-item.active {
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%) !important;
+}
+
+
+
+.topbar-title {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+}
+
+.topbar-sub {
+  color: #1d4ed8 !important;
+  font-weight: 700 !important;
+}
+
+/* Soft tinted cards, vibrant sub-category pills & crisp table polish */
+.main-shell,
+.content {
+  background: linear-gradient(135deg, #e8f0fe 0%, #f1f5f9 55%, #e2e8f0 100%) !important;
+}
+
+.content .card,
+.content .panel,
+.content .table-card {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(29, 78, 216, 0.12) !important;
+}
+
+.subcat-btn,
+.tab-btn,
+.filter-pill {
+  background: #f8faff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 10px !important;
+  transition: all 0.16s ease !important;
+}
+
+.subcat-btn:hover,
+.tab-btn:hover {
+  border-color: #3b82f6 !important;
+  background: #eff6ff !important;
+}
+
+.subcat-btn.active,
+.tab-btn.active {
+  background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 100%) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3) !important;
+}
+
+/* Smooth Scroll-Reveal Animation */
+html {
+  scroll-behavior: smooth;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth Sidebar Hide / Unhide on Desktop & Mobile */
+.sidebar {
+  transition: width 0.25s ease, min-width 0.25s ease, padding 0.25s ease, opacity 0.2s ease !important;
+}
+
+.sidebar.collapsed {
+  width: 0 !important;
+  min-width: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Structured Sidebar User Card */
+.sidebar-user-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.sidebar-user-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #1d4ed8;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sidebar-user-meta {
+  min-width: 0;
+}
+
+.sidebar-user-kicker {
+  font-size: 0.7rem;
+  color: #64748b;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.sidebar-user-name {
+  font-weight: 700;
+  font-size: 0.88rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-user-role {
+  font-size: 0.76rem;
+  opacity: 0.8;
+}
+
+/* ==========================================================================
+   Indian Railways Tricolor + Deep Navy Theme
+   ========================================================================== */
+.sidebar {
+  background: linear-gradient(180deg, #0b2545 0%, #133c6e 100%) !important;
+  border-bottom: 4px solid transparent !important;
+  border-image: linear-gradient(90deg, #ff9933 33%, #ffffff 33% 66%, #138808 66%) 1 !important;
+}
+
+.topbar {
+  border-bottom: 3px solid transparent !important;
+  border-image: linear-gradient(90deg, #ff9933 33%, #ffffff 33% 66%, #138808 66%) 1 !important;
+}
+
+
+
+/* ==========================================================================
+   2-Column Login Page + 3-Column TRD AT A GLANCE KPI Grid + Navy/Gold Admin
+   ========================================================================== */
+.login-split {
+  display: grid !important;
+  grid-template-columns: 1.15fr 0.85fr !important;
+  gap: 28px !important;
+  max-width: 1260px !important;
+  margin: 0 auto !important;
+  align-items: start !important;
+}
+
+@media (max-width: 960px) {
+  .login-split {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.glance-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+@media (max-width: 640px) {
+  .glance-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.glance-kpi-tile {
+  background: #f8fafc;
+  border: 1px solid rgba(15, 41, 66, 0.08);
+  border-radius: 12px;
+  padding: 12px 14px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.glance-kpi-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 41, 66, 0.08);
+  background: #ffffff;
+}
+
+.glance-kpi-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.glance-kpi-value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0f2942;
+  line-height: 1.1;
+}
+
+.glance-kpi-unit {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+/* Dark Navy Admin Login Button */
+.admin-select-btn {
+  background: linear-gradient(135deg, #0b1f3a 0%, #163663 100%) !important;
+  border: none !important;
+  box-shadow: 0 8px 22px -4px rgba(11, 31, 58, 0.45) !important;
+}
+
+
+
+/* Night Train Background + Frosted Glass Finish on Login Portal */
+#loginRoot,
+.login-shell,
+.login-page {
+  background: linear-gradient(rgba(11, 22, 42, 0.35), rgba(11, 22, 42, 0.45)),
+    url('/login-bg.jpg') center center / cover no-repeat fixed !important;
+  min-height: 100vh;
+}
+
+.login-card,
+.login-left-head,
+.login-glance-card {
+  background: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  box-shadow: 0 18px 40px -10px rgba(8, 18, 38, 0.35) !important;
+}
+
+/* Ensure .login-split / .login-left / .login-right are transparent so #loginRoot train background shows through */
+.login-split,
+.login-left,
+.login-right {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* More transparent glassy TRD AT A GLANCE card */
+.login-glance-card {
+  background: rgba(255, 255, 255, 0.28) !important;
+  backdrop-filter: blur(14px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(150%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.4) !important;
+}
+
+.glance-kpi-tile {
+  background: rgba(255, 255, 255, 0.58) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Transparent glassy Sign-In card + balanced middle/down positioning */
+.login-split {
+  padding-top: 36px !important;
+  padding-left: 16px !important;
+}
+
+.login-card {
+  background: rgba(255, 255, 255, 0.35) !important;
+  backdrop-filter: blur(16px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(150%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+}
+
+.dept-select-btn {
+  background: rgba(255, 255, 255, 0.72) !important;
+  backdrop-filter: blur(6px) !important;
+}
+
+.dept-btn-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dept-btn-icon {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* Transparent glassy Header card matching TRD AT A GLANCE & Sign-In */
+.login-left-head {
+  background: rgba(255, 255, 255, 0.35) !important;
+  backdrop-filter: blur(16px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(150%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+}
+
+/* Ensure the Sign In card (regardless of wrapper class) has the transparent glassy finish */
+.login-right > div,
+.login-panel,
+.login-box,
+.login-card {
+  background: rgba(255, 255, 255, 0.35) !important;
+  backdrop-filter: blur(16px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(150%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+}
+
+
+
+/* Full-Width Navy Header Bar + Navy Table Header (Login Copy) */
+.login-full-header {
+  grid-column: 1 / -1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  background: linear-gradient(90deg, #0b2545 0%, #163a6b 100%) !important;
+  border: none !important;
+  padding: 14px 24px !important;
+}
+
+.login-full-header .login-left-title,
+.login-full-header .login-left-sub,
+.login-header-motto {
+  color: #ffffff !important;
+}
+
+.login-full-header .login-left-sub {
+  opacity: 0.85;
+}
+
+.login-header-motto {
+  font-style: italic;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.login-glance-card .glance-dash-table thead th {
+  background: #0b2545 !important;
+  color: #ffffff !important;
+}
+
+
+
+
+
+/* Make TRD AT A GLANCE table rows translucent so the background shines through */
+.login-glance-scroll,
+.glance-dash-table {
+  background: transparent !important;
+}
+
+.glance-dash-table tbody tr {
+  background: rgba(255, 255, 255, 0.62) !important;
+}
+
+.glance-dash-table tbody tr:nth-child(even) {
+  background: rgba(241, 245, 249, 0.52) !important;
+}
+
+/* Clean fit for sidebar locomotive card & image */
+.sidebar-traction-card {
+  padding: 8px !important;
+  text-align: center !important;
+}
+
+.sidebar-traction-img {
+  width: 100% !important;
+  height: auto !important;
+  display: block !important;
+  border-radius: 10px !important;
+  margin-bottom: 6px !important;
+}
+
+
+
+/* Dashboard Top SCR Banner */
+.dashboard-hero-banner {
+  grid-column: 1 / -1;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px -8px rgba(15, 41, 66, 0.25);
+  margin-bottom: 16px;
+}
+
+.dashboard-hero-banner img {
+  width: 100%;
+  max-height: 210px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   Indian Railways Executive Dashboard Theme (Matching Uploaded Mockup)
+   ========================================================================== */
+.layout .sidebar {
+  background: linear-gradient(180deg, #091d36 0%, #102e54 100%) !important;
+  color: #ffffff !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.layout .sidebar-nav button.active,
+.layout .sidebar-nav a.active,
+.layout .nav-item.active {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45) !important;
+}
+
+.layout .main-shell,
+.layout .content {
+  background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 45%, #e2e8f0 100%) !important;
+}
+
+.layout .topbar {
+  background: linear-gradient(112deg, #eef4ff 0%, #dbeafe 44%, #0b2545 44.3%, #163a6b 100%) !important;
+  border-bottom: none !important;
+}
+
+.layout .topbar .user-name,
+.layout .topbar .user-status,
+.layout .topbar #logoutBtn {
+  color: #ffffff !important;
+}
+
+.layout .topbar #logoutBtn {
+  border-color: rgba(255, 255, 255, 0.35) !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+.layout .kpi-card,
+.layout .card,
+.layout .panel,
+.layout .table-card {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.7) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 28px -8px rgba(11, 37, 69, 0.16) !important;
+}
+
+.layout table thead th {
+  background: #0b2545 !important;
+  color: #ffffff !important;
+  border-bottom: none !important;
+}
+
+/* Navy Card Header Bar for Inner Data Tables */
+.layout .card-header {
+  background: linear-gradient(90deg, #0b2545 0%, #163a6b 100%) !important;
+  color: #ffffff !important;
+  padding: 12px 18px !important;
+  border-radius: 12px 12px 0 0 !important;
+  margin: -16px -16px 14px -16px !important;
+}
+
+.layout .card-header .card-title,
+.layout .card-header .btn-link {
+  color: #ffffff !important;
+}
+
+/* Ensure TRD AT A GLANCE & all table card headers use the navy gradient bar */
+.layout .card-header,
+.layout .section-header,
+.layout .table-head-row,
+.layout .card-top {
+  background: linear-gradient(90deg, #0b2545 0%, #163a6b 100%) !important;
+  color: #ffffff !important;
+  padding: 12px 18px !important;
+  border-radius: 12px 12px 0 0 !important;
+  margin: -16px -16px 14px -16px !important;
+}
+
+.layout .card-header *,
+.layout .section-header *,
+.layout .table-head-row *,
+.layout .card-top * {
+  color: #ffffff !important;
+}
+
+/* Ensure buttons/pills inside navy card headers stay crisp & readable */
+.layout .card-header .btn,
+.layout .card-header button,
+.layout .section-header .btn,
+.layout .section-header button,
+.layout .table-head-row .btn,
+.layout .table-head-row button {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  color: #ffffff !important;
+}
+
+.layout .card-header .btn:hover,
+.layout .section-header .btn:hover {
+  background: rgba(255, 255, 255, 0.28) !important;
+}
+
+/* Fix white-on-white pills inside navy card headers (e.g. 7 rules active, 5 matched rows) */
+.layout .card-header .readonly-pill,
+.layout .card-header .badge,
+.layout .card-header .count-pill,
+.layout .section-header .readonly-pill,
+.layout .section-header .badge {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+}
+
+/* Fix all span pills inside navy card headers & clean wrapping for SELECTION column pills */
+.layout .card-header > span,
+.layout .card-header span[class],
+.layout .section-header > span {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 999px !important;
+  padding: 4px 12px !important;
+}
+
+.layout td span {
+  display: inline-block;
+  line-height: 1.35;
+}

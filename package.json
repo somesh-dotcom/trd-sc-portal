@@ -1,0 +1,10 @@
+{
+  "name": "trd-sc-portal",
+  "version": "1.0.0",
+  "description": "South Central Railway - Traction Distribution (Secunderabad Division) Segregated Dashboard & Data Portal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/api.test.js"
+  }
+}
