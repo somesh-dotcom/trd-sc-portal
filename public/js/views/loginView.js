@@ -17,6 +17,48 @@ async function showLoginScreen() {
   renderLoginScreen();
 }
 
+function getDeptSvgIcon(dept) {
+  const d = String(dept || '').toUpperCase();
+  const s = 'width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+  switch (d) {
+    case 'TECHNICAL':
+      return `<svg ${s}><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`;
+    case 'DRAWING':
+      return `<svg ${s}><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>`;
+    case 'WORKS':
+      return `<svg ${s}><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`;
+    case 'TENDERS':
+      return `<svg ${s}><path d="M11 17l-5-5 4-4 5 5"/><path d="M15 7l4 4-4 4"/><path d="M7 13l-2 2a2 2 0 0 0 3 3l2-2"/><path d="M17 11l2-2a2 2 0 0 0-3-3l-2 2"/></svg>`;
+    case 'BUDGET':
+      return `<svg ${s}><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6"/><path d="M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>`;
+    case 'STORES':
+      return `<svg ${s}><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`;
+    case 'BILLS':
+      return `<svg ${s}><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`;
+    case 'ESTABLISHMENT':
+      return `<svg ${s}><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`;
+    case 'DAR':
+      return `<svg ${s}><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`;
+    case 'IT':
+      return `<svg ${s}><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`;
+    default:
+      return `<svg ${s}><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`;
+  }
+}
+
+function getGlanceRowSvg(group) {
+  const g = String(group || '').toUpperCase();
+  const s = 'width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+  if (g === 'RKM') return `<svg ${s}><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/><path d="M7 20l2-3"/><path d="M17 20l-2-3"/></svg>`;
+  if (g === 'TKM') return `<svg ${s}><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`;
+  if (g === 'SIDINGS') return `<svg ${s}><path d="M5 3v18"/><path d="M19 3v18"/><path d="M5 7h14"/><path d="M5 12h14"/><path d="M5 17h14"/></svg>`;
+  if (g === 'DEPOTS') return `<svg ${s}><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>`;
+  if (g === 'TSS') return `<svg ${s}><path d="M12 2v6"/><path d="M8 8h8l-2 6h-4z"/><path d="M10 14v8"/><path d="M14 14v8"/></svg>`;
+  if (g === 'SSP') return `<svg ${s}><circle cx="12" cy="12" r="4"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="M2 12h4"/><path d="M18 12h4"/></svg>`;
+  if (g === 'SP') return `<svg ${s}><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>`;
+  return `<svg ${s}><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`;
+}
+
 function renderLoginScreen() {
   const root = document.getElementById('loginRoot');
   const sel = state.selectedLoginRole;
@@ -24,39 +66,38 @@ function renderLoginScreen() {
   let rightPanelHtml = '';
   if (!sel) {
     rightPanelHtml = `
-      <h2 class="login-panel-title">Sign In to TRD-SC Portal</h2>
-      <p class="login-panel-sub">Choose Admin or your Department (Office Section) to continue to login.</p>
+      <div class="trd-panel-logo-wrap">
+        <img src="/assets/panel-logo.png" alt="Indian Railways Emblem" class="trd-panel-logo" />
+      </div>
+      <h2 class="trd-panel-title">Sign In to TRD-SC Portal</h2>
+      <p class="trd-panel-sub">Choose your Department to continue</p>
 
-      <button class="admin-select-btn" id="selectAdminBtn">
-        <div>
-          <div class="admin-btn-title">ADMIN LOGIN</div>
-          <div class="admin-btn-sub">Full access: Dashboard, Glance, All 10 Office Sections &amp; Field Depots</div>
+      <button class="trd-admin-btn" id="selectAdminBtn" type="button">
+        <span class="trd-admin-shield" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="10" r="2.5"/><path d="M8.5 16a3.5 3.5 0 0 1 7 0"/></svg>
+        </span>
+        <div class="trd-admin-text">
+          <div class="trd-admin-title">ADMIN LOGIN</div>
+          <div class="trd-admin-sub">Full access: Dashboard, Reports, All 10 Office Sections &amp; Field Depots</div>
         </div>
-        <span style="font-size:18px;font-weight:800;">&rarr;</span>
+        <span class="trd-admin-arrow" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </span>
       </button>
 
-      <div class="dept-section-label">Department Logins (Office Sections)</div>
-      <div class="dept-grid">
-        ${state.publicDepartments.map(dept => {
-          const icons = {
-            TECHNICAL: '&#9881;',
-            DRAWING: '&#128208;',
-            WORKS: '&#128295;',
-            TENDERS: '&#128196;',
-            BUDGET: '&#128176;',
-            STORES: '&#128230;',
-            BILLS: '&#129534;',
-            ESTABLISHMENT: '&#128101;',
-            DAR: '&#9878;',
-            IT: '&#128187;'
-          };
-          const icon = icons[String(dept).toUpperCase()] || '&#128193;';
-          return `
-          <button class="dept-select-btn" data-select-dept="${esc(dept)}">
-            <span class="dept-btn-label"><span class="dept-btn-icon">${icon}</span> ${esc(dept)}</span>
-            <span class="arrow">&rarr;</span>
-          </button>`;
-        }).join('')}
+      <div class="trd-dept-heading"><span>DEPARTMENT LOGINS (OFFICE SECTIONS)</span></div>
+      <div class="trd-dept-grid">
+        ${state.publicDepartments.map(dept => `
+          <button class="trd-dept-btn" data-select-dept="${esc(dept)}" type="button">
+            <span class="trd-dept-label">
+              <span class="trd-dept-icon" aria-hidden="true">${getDeptSvgIcon(dept)}</span>
+              <span>${esc(dept)}</span>
+            </span>
+            <span class="trd-dept-arrow" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </span>
+          </button>
+        `).join('')}
       </div>
     `;
   } else {
@@ -71,20 +112,23 @@ function renderLoginScreen() {
       : state.publicDeptUsers.filter(u => u.department === sel.department && u.email !== 'hello@gmail.com');
 
     rightPanelHtml = `
-      <div class="login-role-banner">
+      <div class="trd-panel-logo-wrap trd-panel-logo-compact">
+        <img src="/assets/panel-logo.png" alt="Indian Railways Emblem" class="trd-panel-logo" />
+      </div>
+      <div class="trd-role-banner">
         <div>
-          <div class="login-role-name">${esc(roleTitle)}</div>
-          <div class="login-role-meta">${esc(roleMeta)}</div>
+          <div class="trd-role-name">${esc(roleTitle)}</div>
+          <div class="trd-role-meta">${esc(roleMeta)}</div>
         </div>
         <button class="btn btn-sm" type="button" id="backToRolesBtn">&larr; Back</button>
       </div>
 
-      <h2 class="login-panel-title">Enter Credentials</h2>
-      <p class="login-panel-sub">Your display name updates automatically based on your login email.</p>
+      <h2 class="trd-panel-title">Enter Credentials</h2>
+      <p class="trd-panel-sub">Your display name updates automatically based on your login email.</p>
 
-      ${state.loginError ? `<div class="login-error">${esc(state.loginError)}</div>` : ''}
+      ${state.loginError ? `<div class="login-error" role="alert">${esc(state.loginError)}</div>` : ''}
 
-      <form id="loginForm" style="display:flex;flex-direction:column;gap:12px;">
+      <form id="loginForm" class="trd-cred-form">
         <div class="form-field">
           <label for="loginEmail">Email Address</label>
           <input id="loginEmail" name="email" type="email" placeholder="${isSelAdmin ? 'hello@gmail.com' : 'aarav.sharma@example.com or hello@gmail.com'}" required autocomplete="email" />
@@ -93,14 +137,14 @@ function renderLoginScreen() {
           <label for="loginPassword">Password</label>
           <input id="loginPassword" name="password" type="password" placeholder="Enter password" required autocomplete="current-password" />
         </div>
-        <button class="btn btn-primary" type="submit" style="padding:10px 14px;font-size:14px;">
+        <button class="trd-submit-btn" type="submit">
           Sign In as ${esc(isSelAdmin ? 'Admin' : sel.department)}
         </button>
       </form>
 
       ${!isSelAdmin && deptUsers.length > 0 ? `
         <div class="login-hint">
-          <div><strong>${esc(sel.department)} Users</strong> (click to fill email · Password: <strong>Hello@123</strong>):</div>
+          <div><strong>${esc(sel.department)} Users</strong> (click to fill email &middot; Password: <strong>Hello@123</strong>):</div>
           <div class="user-pick-list">
             ${deptUsers.map(u => `
               <button type="button" class="user-pick-btn" data-pick-email="${esc(u.email)}">
@@ -121,54 +165,126 @@ function renderLoginScreen() {
   }
 
   root.innerHTML = `
-    <div class="login-split">
-      <div class="login-left-head login-full-header">
-        <div style="display:flex;align-items:center;gap:14px;">
-          <img src="/scr-logo.png" alt="South Central Railway Logo" class="login-left-logo" />
-          <div>
-            <h1 class="login-left-title">TRACTION DISTRIBUTION — SECUNDERABAD DIVISION</h1>
-            <div class="login-left-sub">SOUTH CENTRAL RAILWAY &bull; TRD-SC PORTAL</div>
+    <div class="trd-login-page">
+      <header class="trd-header">
+        <div class="trd-header-diag" aria-hidden="true"></div>
+        <div class="trd-header-left">
+          <img src="/assets/header-logo.png" alt="Indian Railways Logo" class="trd-header-logo" />
+          <div class="trd-header-ir">
+            <div class="trd-ir-hi">भारतीय रेल</div>
+            <div class="trd-ir-en">Indian Railways</div>
+          </div>
+          <div class="trd-header-sep" aria-hidden="true"></div>
+          <div class="trd-header-titles">
+            <h1 class="trd-header-title">TRACTION DISTRIBUTION — SECUNDERABAD DIVISION</h1>
+            <div class="trd-header-sub">SOUTH CENTRAL RAILWAY &bull; TRD-SC PORTAL</div>
           </div>
         </div>
-        <div class="login-header-motto">Safety &bull; Service &bull; Progress</div>
-      </div>
+        <div class="trd-header-right">
+          <div class="trd-header-motto">
+            <span>Safety &bull; Service &bull; Progress</span>
+            <div class="trd-motto-line"></div>
+          </div>
+        </div>
+      </header>
 
-      <div class="login-left">
-        <div class="login-glance-card">
-          <h2 class="login-glance-title">
-            <span>TRD AT A GLANCE</span>
-            <span class="readonly-pill">View Only</span>
-          </h2>
-          <div class="login-glance-scroll">
-            <table class="glance-dash-table">
-              <thead>
-                <tr>
-                  <th>Group</th>
-                  <th>Parameter</th>
-                  <th style="text-align:right">Value</th>
-                  <th>Unit</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${state.publicGlance.map(g => `
+      <main class="trd-main">
+        <section class="trd-left">
+          <div class="trd-hero">
+            <img src="/assets/hero-loco.jpg" alt="Indian Railways 25 kV AC Electric Locomotive" class="trd-hero-img" />
+            <div class="trd-hero-overlay" aria-hidden="true"></div>
+            <svg class="trd-hero-ohe" viewBox="0 0 240 180" fill="none" aria-hidden="true">
+              <path d="M180 10v160M145 45h70M145 75h70M160 10l20 35M200 10l-20 35M20 60 Q110 85 230 50M20 78 Q110 92 230 68" stroke="rgba(220,233,249,0.22)" stroke-width="2"/>
+            </svg>
+            <div class="trd-hero-content">
+              <div class="trd-hero-top">
+                <span class="trd-hero-bolt" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </span>
+                <span class="trd-hero-badge">25 kV AC ELECTRIFICATION</span>
+              </div>
+              <h2 class="trd-hero-heading">Overhead Equipment &amp;<br/>Traction Power Supply</h2>
+              <p class="trd-hero-sub">Powering Indian Railways, Enabling a Connected India</p>
+              <div class="trd-hero-tags">
+                <span class="trd-hero-tag">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  OHE Catenary
+                </span>
+                <span class="trd-hero-tag">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6"/><path d="M8 8h8l-2 6h-4z"/><path d="M10 14v8"/><path d="M14 14v8"/></svg>
+                  TSS 132/25 kV
+                </span>
+                <span class="trd-hero-tag">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+                  SP / SSP
+                </span>
+                <span class="trd-hero-tag">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  SCADA / TPC
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="trd-glance-card">
+            <div class="trd-glance-header">
+              <div class="trd-glance-ribbon">
+                <span aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                </span>
+                <h2 class="trd-glance-title">TRD AT A GLANCE</h2>
+              </div>
+              <span class="trd-readonly-pill">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                View Only
+              </span>
+            </div>
+            <div class="trd-glance-table-wrap">
+              <table class="trd-glance-table">
+                <thead>
                   <tr>
-                    <td><strong>${esc(g.tile_group)}</strong></td>
-                    <td>${esc(g.label)}</td>
-                    <td class="glance-val-cell">${esc(g.value)}</td>
-                    <td>${esc(g.unit || '—')}</td>
+                    <th style="width:16%">GROUP</th>
+                    <th class="trd-glance-icon-col" style="width:10%" aria-label="Icon"></th>
+                    <th style="width:41%">PARAMETER</th>
+                    <th style="width:19%;text-align:center">VALUE</th>
+                    <th style="width:14%;text-align:center">UNIT</th>
                   </tr>
-                `).join('')}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  ${state.publicGlance.filter(g => ['RKM', 'TKM', 'SIDINGS', 'DEPOTS', 'TSS', 'SSP', 'SP'].includes(String(g.tile_group || '').toUpperCase())).slice(0, 9).map(g => `
+                    <tr>
+                      <td><strong>${esc(g.tile_group)}</strong></td>
+                      <td class="trd-glance-icon-col">${getGlanceRowSvg(g.tile_group)}</td>
+                      <td>${esc(g.label)}</td>
+                      <td class="trd-glance-val-cell">${esc(g.value)}</td>
+                      <td class="trd-glance-unit-cell">${esc(g.unit || '—')}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
-      </div>
+        </section>
 
-      <div class="login-right">
-        <div class="login-panel">
-          ${rightPanelHtml}
+        <section class="trd-right">
+          <div class="trd-panel">
+            ${rightPanelHtml}
+            <div class="trd-panel-bottom">
+              <img src="/assets/panel-train.png" alt="" class="trd-panel-train-img" aria-hidden="true" />
+              <div class="trd-panel-tagline">Together for a Better Rail Network</div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="trd-footer">
+        <img src="/assets/footer-skyline.png" alt="" class="trd-footer-skyline-img" aria-hidden="true" />
+        <div class="trd-footer-gold"></div>
+        <div class="trd-footer-inner">
+          <span class="trd-footer-slogan">Indian Railways... Always Ahead</span>
+          <span>South Central Railway &bull; Traction Distribution (Secunderabad Division) &bull; TRD-SC Portal</span>
         </div>
-      </div>
+      </footer>
     </div>
   `;
 
@@ -218,13 +334,21 @@ function bindLoginHandlers() {
       e.preventDefault();
       state.loginError = '';
       const sel = state.selectedLoginRole;
+      const emailVal = form.email.value.trim().toLowerCase();
+      if (sel.role_type === 'DEPARTMENT' && emailVal === 'hello@gmail.com') {
+        const msg = 'Wrong credentials! Admin credentials can only be used in ADMIN LOGIN.';
+        state.loginError = msg;
+        alert(msg);
+        renderLoginScreen();
+        return;
+      }
       try {
         const data = await api('/api/auth/login', {
           method: 'POST',
           body: JSON.stringify({
             role_type: sel.role_type,
             department: sel.department || '',
-            email: form.email.value.trim(),
+            email: emailVal,
             password: form.password.value
           })
         });

@@ -50,6 +50,11 @@ function renderSidebar() {
         <span class="side-icon">&#128202;</span>
         <span>Reports &amp; Export</span>
       </button>
+      <button class="side-link" data-view="users">
+        <span class="side-icon">&#128101;</span>
+        <span>Users</span>
+      </button>
+      </button>
     `;
   } else {
     const dept = state.user.department;
@@ -322,6 +327,10 @@ async function render() {
       }
     } else if (state.view === 'reports') {
       html = await renderReportsView();
+    } else if (state.view === 'users' && isAdmin()) {
+      await renderUsersView();
+      syncSidebarActive();
+      return;
     }
 
     root.innerHTML = html;

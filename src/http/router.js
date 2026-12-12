@@ -3,6 +3,7 @@
 const http = require('node:http');
 const { URL } = require('node:url');
 const { OFFICE_SECTIONS } = require('../config/constants');
+const { hashPassword } = require('../db');
 const { AppError, NotFoundError, MethodNotAllowedError } = require('../utils/errors');
 const { logWarn, logError } = require('../utils/logger');
 const { createRequestId, sendJson, readJsonBody } = require('./httpHelpers');
@@ -68,6 +69,69 @@ function createServer(db) {
             display_name: user.display_name
           }
         }, { 'X-Request-Id': requestId });
+      }
+
+      if (pathname === '/api/users' && req.method === 'GET') {
+        const user = requireUser(db, req);
+        if (user.role_type !== 'ADMIN') return sendJson(res, 403, { error: 'Admin only' }, { 'X-Request-Id': requestId });
+        const users = db.prepare("SELECT id, role_type, department, employee_id, designation, email, display_name FROM portal_accounts ORDER BY role_type ASC, department ASC, id ASC").all();
+        return sendJson(res, 200, { users }, { 'X-Request-Id': requestId });
+      }
+
+      if (pathname === '/api/users' && req.method === 'POST') {
+        const user = requireUser(db, req);
+        if (user.role_type !== 'ADMIN') return sendJson(res, 403, { error: 'Admin only' }, { 'X-Request-Id': requestId });
+        const body = await readJsonBody(req);
+        const roleType = String(body.role_type || 'DEPARTMENT').trim().toUpperCase() === 'ADMIN' ? 'ADMIN' : 'DEPARTMENT';
+        const dept = roleType === 'ADMIN' ? '' : String(body.department || '').trim().toUpperCase();
+        const email = String(body.email || '').trim().toLowerCase();
+        const displayName = String(body.display_name || '').trim();
+        const empId = String(body.employee_id || '').trim();
+        const desig = String(body.designation || '').trim();
+        const password = String(body.password || 'Hello@123');
+        if ((roleType === 'DEPARTMENT' && !dept) || !email || !displayName) {
+          return sendJson(res, 400, { error: 'Role, Email, and Display Name (plus Department for Department users) are required.' }, { 'X-Request-Id': requestId });
+        }
+        const exists = db.prepare('SELECT id FROM portal_accounts WHERE LOWER(email) = ?').get(email);
+        if (exists) {
+          return sendJson(res, 409, { error: 'A user with this email already exists.' }, { 'X-Request-Id': requestId });
+        }
+        const info = db.prepare("INSERT INTO portal_accounts (role_type, department, employee_id, designation, email, display_name, password_hash) VALUES (?, ?, ?, ?, ?, ?, ?)").run(roleType, dept, empId, desig, email, displayName, hashPassword(password));
+        return sendJson(res, 201, { id: info.lastInsertRowid }, { 'X-Request-Id': requestId });
+      }
+
+      const userIdMatch = pathname.match(/^\/api\/users\/(\d+)$/);
+      if (userIdMatch && req.method === 'PUT') {
+        const user = requireUser(db, req);
+        if (user.role_type !== 'ADMIN') return sendJson(res, 403, { error: 'Admin only' }, { 'X-Request-Id': requestId });
+        const targetId = Number(userIdMatch[1]);
+        const body = await readJsonBody(req);
+        const roleType = String(body.role_type || 'DEPARTMENT').trim().toUpperCase() === 'ADMIN' ? 'ADMIN' : 'DEPARTMENT';
+        const dept = roleType === 'ADMIN' ? '' : String(body.department || '').trim().toUpperCase();
+        const email = String(body.email || '').trim().toLowerCase();
+        const displayName = String(body.display_name || '').trim();
+        const empId = String(body.employee_id || '').trim();
+        const desig = String(body.designation || '').trim();
+        if ((roleType === 'DEPARTMENT' && !dept) || !email || !displayName) {
+          return sendJson(res, 400, { error: 'Role, Email, and Display Name are required.' }, { 'X-Request-Id': requestId });
+        }
+        if (body.password && String(body.password).trim()) {
+          db.prepare("UPDATE portal_accounts SET role_type = ?, department = ?, employee_id = ?, designation = ?, email = ?, display_name = ?, password_hash = ? WHERE id = ?")
+            .run(roleType, dept, empId, desig, email, displayName, hashPassword(String(body.password)), targetId);
+        } else {
+          db.prepare("UPDATE portal_accounts SET role_type = ?, department = ?, employee_id = ?, designation = ?, email = ?, display_name = ? WHERE id = ?")
+            .run(roleType, dept, empId, desig, email, displayName, targetId);
+        }
+        return sendJson(res, 200, { ok: true }, { 'X-Request-Id': requestId });
+      }
+
+      if (userIdMatch && req.method === 'DELETE') {
+        const user = requireUser(db, req);
+        if (user.role_type !== 'ADMIN') return sendJson(res, 403, { error: 'Admin only' }, { 'X-Request-Id': requestId });
+        const targetId = Number(userIdMatch[1]);
+        if (user.id === targetId) return sendJson(res, 400, { error: 'Cannot delete your own active account.' }, { 'X-Request-Id': requestId });
+        db.prepare("DELETE FROM portal_accounts WHERE id = ?").run(targetId);
+        return sendJson(res, 200, { ok: true }, { 'X-Request-Id': requestId });
       }
 
       if (pathname === '/api/dashboard' && req.method === 'GET') {

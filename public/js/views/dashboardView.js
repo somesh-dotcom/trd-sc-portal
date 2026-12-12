@@ -123,22 +123,12 @@ function renderDepartmentDashboard() {
   const pct = stats.total > 0 ? Math.round((stats.completed / stats.total) * 100) : 0;
 
   return `
-    <div class="dashboard-hero-banner">
-      <img src="/scr-banner.jpg" alt="South Central Railway (SCR) — Traction Distribution" />
-    </div>
-    <div class="welcome-row">
-      <div>
-        <h2 class="welcome-title">Welcome, ${esc(state.user.display_name)}</h2>
-        <p class="welcome-sub">${esc(state.user.employee_id || '')} · ${esc(state.user.designation || '')} · ${esc(dept)} Department</p>
-      </div>
-      <div class="toolbar-right">
-        <div class="export-group">
-          <button type="button" class="btn btn-export-pdf" onclick="setView('reports')">Download PDF (.pdf)</button>
-          <button type="button" class="btn btn-export-xlsx" onclick="setView('reports')">Download Excel (.xlsx)</button>
-          <button type="button" class="btn btn-export-csv" onclick="setView('reports')">Download CSV (.csv)</button>
-        </div>
-        <button class="btn btn-sm" onclick="setView('depots', {subtab:'ohe_side'})">Watch Depots Data (${d.dataset_counts.ohe_side})</button>
-        <button class="btn btn-sm btn-primary" onclick='openRowModal("office_section_items", null, { section_name: ${JSON.stringify(dept)}, filter: ${JSON.stringify(dept)} })'>+ Add My Entry</button>
+    <div class="dash-hero-banner">
+      <img src="/dashboard/dashboard-hero.webp" alt="South Central Railway Electric Locomotive" class="dash-hero-bg" />
+      <div class="dash-hero-overlay" aria-hidden="true"></div>
+      <div class="dash-hero-text">
+        <h2 class="dash-hero-title">Welcome, <span class="dash-hero-name">${esc(state.user.display_name)}</span></h2>
+        <p class="dash-hero-sub">Track. Monitor. Maintain. Ensure Reliability. &bull; ${esc(state.user.employee_id || '')} &middot; ${esc(state.user.designation || '')} &middot; ${esc(dept)}</p>
       </div>
     </div>
 
@@ -168,7 +158,7 @@ function renderDepartmentDashboard() {
       <div class="kpi-card kpi-green" data-nav-view="sections" data-nav-tab="${esc(dept)}">
         <div class="kpi-head">
           <div class="kpi-icon-wrap">
-            <div class="kpi-circle c-green">&#10003;</div>
+            <div class="kpi-circle c-green" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg></div>
             <span class="kpi-label">Completed</span>
           </div>
         </div>
@@ -335,20 +325,12 @@ function renderDashboard() {
   const lrByDepot = Object.fromEntries(snaps.lr_driver.map(r => [r.depot, r]));
 
   return `
-    <div class="dashboard-hero-banner">
-      <img src="/scr-banner.jpg" alt="South Central Railway (SCR) — Traction Distribution" />
-    </div>
-    <div class="welcome-row">
-      <div>
-        <h2 class="welcome-title">Welcome, ${esc(state.user.display_name)}</h2>
-        <p class="welcome-sub">Track. Monitor. Maintain. Ensure Reliability.</p>
-      </div>
-      <div class="toolbar-right">
-        <div class="export-group">
-          <button type="button" class="btn btn-export-pdf" onclick="setView('reports')">Download PDF (.pdf)</button>
-          <button type="button" class="btn btn-export-xlsx" onclick="setView('reports')">Download Excel (.xlsx)</button>
-          <button type="button" class="btn btn-export-csv" onclick="setView('reports')">Download CSV (.csv)</button>
-        </div>
+    <div class="dash-hero-banner">
+      <img src="/dashboard/dashboard-hero.webp" alt="South Central Railway Electric Locomotive" class="dash-hero-bg" />
+      <div class="dash-hero-overlay" aria-hidden="true"></div>
+      <div class="dash-hero-text">
+        <h2 class="dash-hero-title">Welcome, <span class="dash-hero-name">${esc(state.user.display_name)}</span></h2>
+        <p class="dash-hero-sub">Track. Monitor. Maintain. Ensure Reliability.</p>
       </div>
     </div>
 
@@ -367,7 +349,7 @@ function renderDashboard() {
       <div class="kpi-card kpi-green" data-nav-view="glance" data-nav-tab="RKM">
         <div class="kpi-head">
           <div class="kpi-icon-wrap">
-            <div class="kpi-circle c-green">&#10003;</div>
+            <div class="kpi-circle c-green" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg></div>
             <span class="kpi-label">Electrified RKM / TKM</span>
           </div>
         </div>
@@ -379,7 +361,7 @@ function renderDashboard() {
       <div class="kpi-card kpi-amber" data-nav-view="glance" data-nav-tab="TSS">
         <div class="kpi-head">
           <div class="kpi-icon-wrap">
-            <div class="kpi-circle c-amber">&#9889;</div>
+            <div class="kpi-circle c-amber" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
             <span class="kpi-label">TSS / SP / SSP</span>
           </div>
         </div>
@@ -388,10 +370,10 @@ function renderDashboard() {
         <div class="kpi-sub">${d.dataset_counts.km_locations} KM Location rows</div>
       </div>
 
-      <div class="kpi-card kpi-red" data-nav-view="sections" data-nav-tab="TECHNICAL">
+      <div class="kpi-card kpi-purple" data-nav-view="sections" data-nav-tab="TECHNICAL">
         <div class="kpi-head">
           <div class="kpi-icon-wrap">
-            <div class="kpi-circle c-red">!</div>
+            <div class="kpi-circle c-purple" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
             <span class="kpi-label">Office Sections Items</span>
           </div>
         </div>
@@ -400,10 +382,10 @@ function renderDashboard() {
         <div class="kpi-sub">${secTotals.completed} Completed across 10 sections</div>
       </div>
 
-      <div class="kpi-card kpi-purple" data-nav-view="field" data-nav-branch="OHE" data-nav-tab="stiffners">
+      <div class="kpi-card kpi-cyan" data-nav-view="field" data-nav-branch="OHE" data-nav-tab="stiffners">
         <div class="kpi-head">
           <div class="kpi-icon-wrap">
-            <div class="kpi-circle c-purple">!</div>
+            <div class="kpi-circle c-cyan" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
             <span class="kpi-label">Field Drives &amp; Logs</span>
           </div>
         </div>

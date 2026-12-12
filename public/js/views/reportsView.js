@@ -178,6 +178,7 @@ async function renderReportsView() {
         </select>
         <input class="input" type="text" id="reportTask" value="${esc(r.task)}" placeholder="Filter by Task / Activity..." style="min-width:170px;" />
         <input class="input" type="text" id="reportPole" value="${esc(r.pole)}" placeholder="Filter by Pole / KM / Location..." style="min-width:180px;" />
+        <button class="btn btn-sm btn-primary" type="button" id="applyReportSearchBtn" onclick="applyReportSearch()">OK / Search</button>
         <button class="btn btn-sm" type="button" id="resetReportFiltersBtn">Reset Filters</button>
       </div>
     </div>
@@ -357,4 +358,21 @@ async function renderReportsView() {
       </div>
     ` : ''}
   `;
+}
+
+async function applyReportSearch() {
+  const btn = document.getElementById('applyReportSearchBtn');
+  if (btn) {
+    btn.classList.add('is-searching');
+    btn.disabled = true;
+    btn.textContent = 'Searching...';
+  }
+  state.report.task = (document.getElementById('reportTask') || {}).value || '';
+  state.report.pole = (document.getElementById('reportPole') || {}).value || '';
+  await renderCurrentView();
+  const kpi = document.querySelector('#appRoot .kpi-grid');
+  if (kpi) {
+    kpi.classList.add('report-results-flash');
+    kpi.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
 }
