@@ -42,7 +42,21 @@ async function renderUsersView() {
 
     <div class="panel" style="flex:1;min-height:0;">
       <div class="panel-head">
-        <h3>Manage Admins &amp; Department Users (${users.length})</h3>
+        <h3 id="usersTableHeading">Manage Admins &amp; Department Users (${users.length})</h3>
+      </div>
+      <div class="table-toolbar">
+        <input class="table-search-input" type="text" id="usersSearchInput" placeholder="Search by Name, Email, Emp ID, Designation..." oninput="filterUsersTable()" />
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select class="select" id="usersRoleFilter" onchange="filterUsersTable()">
+            <option value="ALL">All Roles</option>
+            <option value="ADMIN">ADMIN</option>
+            <option value="DEPARTMENT">DEPARTMENT</option>
+          </select>
+          <select class="select" id="usersDeptFilter" onchange="filterUsersTable()">
+            <option value="ALL">All Departments</option>
+            ${OFFICE_SECTIONS.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('')}
+          </select>
+        </div>
       </div>
       <div class="table-wrap">
         <table>
@@ -57,21 +71,8 @@ async function renderUsersView() {
               <th style="text-align:center">Actions</th>
             </tr>
           </thead>
-          <tbody>
-            ${users.map(u => `
-              <tr>
-                <td><span class="status-pill" style="background:${u.role_type === 'ADMIN' ? '#fef3c7;color:#92400e;' : '#e0f2fe;color:#075985;'}">${esc(u.role_type)}</span></td>
-                <td><strong>${esc(u.department || 'ALL (Admin)')}</strong></td>
-                <td>${esc(u.employee_id || '—')}</td>
-                <td><strong>${esc(u.display_name)}</strong></td>
-                <td>${esc(u.designation || '—')}</td>
-                <td>${esc(u.email)}</td>
-                <td style="text-align:center;white-space:nowrap;">
-                  <button type="button" class="btn btn-sm" onclick="startEditUser(${u.id})">Edit</button>
-                  <button type="button" class="btn btn-sm" style="color:#c51c24;border-color:#fca5a5;" onclick="deletePortalUser(${u.id}, '${esc(u.display_name)}')">Delete</button>
-                </td>
-              </tr>
-            `).join('')}
+          <tbody id="usersTableBody">
+            ${renderUsersRowsHtml(users)}
           </tbody>
         </table>
       </div>
@@ -142,4 +143,44 @@ async function deletePortalUser(id, name) {
   } catch (err) {
     alert(err.message);
   }
+}
+
+function renderUsersRowsHtml(list) {
+  if (!list.length) {
+    return '<tr><td colspan="7" style="text-align:center;padding:16px;">No matching users found.</td></tr>';
+  }
+  return list.map(u => `
+    <tr>
+      <td><span class="status-pill" style="background:${u.role_type === 'ADMIN' ? '#fef3c7;color:#92400e;' : '#e0f2fe;color:#075985;'}">${esc(u.role_type)}</span></td>
+      <td><strong>${esc(u.department || 'ALL (Admin)')}</strong></td>
+      <td>${esc(u.employee_id || '—')}</td>
+      <td><strong>${esc(u.display_name)}</strong></td>
+      <td>${esc(u.designation || '—')}</td>
+      <td>${esc(u.email)}</td>
+      <td style="text-align:center;white-space:nowrap;">
+        <button type="button" class="btn btn-sm" onclick="startEditUser(${u.id})">Edit</button>
+        <button type="button" class="btn btn-sm" style="color:#c51c24;border-color:#fca5a5;" onclick="deletePortalUser(${u.id}, '${esc(u.display_name)}')">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function filterUsersTable() {
+  const all = window._portalUsersList || [];
+  const q = ((document.getElementById('usersSearchInput') || {}).value || '').trim().toLowerCase();
+  const role = (document.getElementById('usersRoleFilter') || {}).value || 'ALL';
+  const dept = (document.getElementById('usersDeptFilter') || {}).value || 'ALL';
+  const filtered = all.filter(u => {
+    if (role !== 'ALL' && u.role_type !== role) return false;
+    if (dept !== 'ALL' && (u.department || '') !== dept) return false;
+    if (q) {
+      const hay = `${u.display_name || ''} ${u.email || ''} ${u.employee_id || ''} ${u.designation || ''} ${u.department || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  const tbody = document.getElementById('usersTableBody');
+  const heading = document.getElementById('usersTableHeading');
+  if (tbody) tbody.innerHTML = renderUsersRowsHtml(filtered);
+  if (heading) heading.textContent = `Manage Admins & Department Users (${filtered.length} of ${all.length})`;
 }
